@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasons You Matter — Mira Veloria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --night-deep: #0a0e27;
+            --night-mid: #1a1f3a;
+            --night-light: #2a2f4a;
+            --glow-warm: #ffd89b;
+            --glow-peach: #ff9a76;
+            --purple-twilight: #667eea;
+            --purple-deep: #764ba2;
+            --cloud-white: rgba(248, 249, 255, 0.9);
+            --glass-bg: rgba(248, 249, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, var(--night-deep) 0%, var(--night-mid) 50%, var(--night-deep) 100%);
+            color: var(--cloud-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Cursor */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, var(--glow-warm), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.6;
+            filter: blur(2px);
+            display: none;
+        }
+
+        /* Ambient Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--glow-warm);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 15s infinite ease-in-out;
+            box-shadow: 0 0 10px var(--glow-warm);
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+        .particle:nth-child(2) { left: 25%; animation-delay: 2s; animation-duration: 15s; }
+        .particle:nth-child(3) { left: 40%; animation-delay: 4s; animation-duration: 18s; }
+        .particle:nth-child(4) { left: 60%; animation-delay: 1s; animation-duration: 14s; }
+        .particle:nth-child(5) { left: 75%; animation-delay: 3s; animation-duration: 16s; }
+        .particle:nth-child(6) { left: 90%; animation-delay: 5s; animation-duration: 13s; }
+        .particle:nth-child(7) { left: 15%; animation-delay: 6s; animation-duration: 17s; }
+        .particle:nth-child(8) { left: 85%; animation-delay: 7s; animation-duration: 19s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.15), transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(255, 154, 118, 0.1), transparent 50%),
+                linear-gradient(180deg, var(--night-deep), var(--night-mid));
+            text-align: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 40%, var(--night-deep) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: heroFadeIn 1.2s ease-out;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--glow-warm), var(--glow-peach), var(--purple-twilight));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(255, 216, 155, 0.2), transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: lowercase;
+            color: rgba(248, 249, 255, 0.6);
+            margin-bottom: 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.6;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--glow-warm);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--cloud-white), rgba(248, 249, 255, 0.6));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: rgba(248, 249, 255, 0.5);
+            margin-bottom: 4rem;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        }
+
+        .section-visible .section-title,
+        .section-visible .section-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Soft Pillows - Glass Cards */
+        .pillows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pillow-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                0 0 80px rgba(255, 216, 155, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(40px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--glow-warm), var(--glow-peach), var(--purple-twilight));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pillow-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section-visible .pillow-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-visible .pillow-card:nth-child(1) { transition-delay: 0.1s; }
+        .section-visible .pillow-card:nth-child(2) { transition-delay: 0.2s; }
+        .section-visible .pillow-card:nth-child(3) { transition-delay: 0.3s; }
+
+        .pillow-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 16px 48px rgba(0, 0, 0, 0.2),
+                0 0 120px rgba(255, 216, 155, 0.15);
+            border-color: rgba(255, 216, 155, 0.3);
+        }
+
+        .pillow-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .pillow-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--glow-warm);
+        }
+
+        .pillow-card p {
+            color: rgba(248, 249, 255, 0.8);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Messy Blankets */
+        .blankets-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .blanket-card {
+            background: rgba(26, 31, 58, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 4rem;
+            position: relative;
+            border: 1px solid rgba(118, 75, 162, 0.2);
+            box-shadow: 0 16px 64px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-visible .blanket-card {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .blanket-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, var(--purple-twilight), var(--purple-deep));
+            border-radius: 32px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.4s ease;
+        }
+
+        .blanket-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .blanket-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--purple-twilight);
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .blanket-content p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(248, 249, 255, 0.85);
+            margin-bottom: 1.5rem;
+        }
+
+        .blanket-content p:last-child {
+            font-style: italic;
+            color: rgba(248, 249, 255, 0.6);
+            border-left: 3px solid var(--purple-twilight);
+            padding-left: 1.5rem;
+        }
+
+        /* Dreams Section */
+        .dreams-section {
+            background: linear-gradient(180deg, var(--night-mid), var(--night-deep));
+        }
+
+        .dream-item {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-visible .dream-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dream-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .dream-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(248, 249, 255, 0.4);
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+        }
+
+        .dream-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.3;
+            background: linear-gradient(135deg, var(--cloud-white), rgba(248, 249, 255, 0.7));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .dream-support {
+            font-size: 1.1rem;
+            color: rgba(248, 249, 255, 0.6);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Late Night Thoughts */
+        .thoughts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            grid-auto-flow: dense;
+        }
+
+        .thought-note {
+            background: linear-gradient(135deg, #fff9e6, #ffefd5);
+            color: #2a2f4a;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+            transform: rotate(var(--rotation));
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0;
+            transform: rotate(var(--rotation)) scale(0.8);
+        }
+
+        .section-visible .thought-note {
+            opacity: 1;
+            transform: rotate(var(--rotation)) scale(1);
+        }
+
+        .thought-note:nth-child(1) { --rotation: -2deg; transition-delay: 0.1s; background: linear-gradient(135deg, #fff9e6, #ffefd5); }
+        .thought-note:nth-child(2) { --rotation: 1deg; transition-delay: 0.15s; background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+        .thought-note:nth-child(3) { --rotation: -1deg; transition-delay: 0.2s; background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+        .thought-note:nth-child(4) { --rotation: 2deg; transition-delay: 0.25s; background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+        .thought-note:nth-child(5) { --rotation: -2deg; transition-delay: 0.3s; background: linear-gradient(135deg, #fff9e6, #ffefd5); }
+        .thought-note:nth-child(6) { --rotation: 1deg; transition-delay: 0.35s; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+
+        .thought-note:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        .thought-note.wide {
+            grid-column: span 2;
+        }
+
+        .thought-time {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Morning Light */
+        .morning-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, 
+                var(--night-mid) 0%, 
+                #764ba2 30%, 
+                #ffd89b 70%, 
+                #fff5e6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .morning-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 216, 155, 0.4), transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: sunRise 20s ease-in-out infinite;
+            filter: blur(60px);
+        }
+
+        @keyframes sunRise {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        .morning-content {
+            text-align: center;
+            max-width: 700px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .morning-message {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 1.6;
+            color: var(--night-deep);
+            margin-bottom: 2rem;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        .morning-message strong {
+            display: block;
+            font-size: 1.2em;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, var(--purple-deep), var(--purple-twilight));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .morning-signature {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(26, 31, 58, 0.6);
+            letter-spacing: 0.2em;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .pillow-card,
+            .blanket-card {
+                padding: 2rem;
+            }
+
+            .dream-item {
+                min-height: 60vh;
+                padding: 5rem 1.5rem;
+            }
+
+            .thoughts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .thought-note.wide {
+                grid-column: span 1;
+            }
+
+            .morning-section {
+                min-height: 80vh;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Loading Animation */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--night-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--glow-warm), var(--purple-twilight));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: breathe 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-text">preparing soft thoughts...</div>
+    </div>
+
+    <!-- Ambient Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Mira Veloria</h1>
+            <p class="hero-subtitle">soft thoughts before sleep</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Soft Pillows Section -->
+    <section id="pillows">
+        <h2 class="section-title">Soft Pillows</h2>
+        <p class="section-subtitle">the gentle parts of you</p>
+        <div class="pillows-grid">
+            <div class="pillow-card">
+                <span class="pillow-icon">✨</span>
+                <h3>The Way You Listen</h3>
+                <p>You make people feel seen in a world where everyone just wants to be heard. Your presence creates space for others to breathe.</p>
+            </div>
+            <div class="pillow-card">
+                <span class="pillow-icon">🌙</span>
+                <h3>Coming Home</h3>
+                <p>Being around you feels like coming home after a long day. There's a warmth that doesn't announce itself—it just is.</p>
+            </div>
+            <div class="pillow-card">
+                <span class="pillow-icon">💫</span>
+                <h3>Quiet Kindness</h3>
+                <p>Your kindness doesn't need applause. It shows up in the small moments, the remembered details, the things nobody asked you to notice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messy Blankets Section -->
+    <section id="blankets">
+        <h2 class="section-title">Messy Blankets</h2>
+        <p class="section-subtitle">the honest parts nobody talks about</p>
+        <div class="blankets-container">
+            <div class="blanket-card">
+                <div class="blanket-content">
+                    <h3>The Complexity</h3>
+                    <p>Sometimes you protect yourself by keeping walls up. Sometimes you bend the truth because it feels safer than being vulnerable. Sometimes you manipulate situations not out of malice, but out of fear.</p>
+                    <p>And you know what? That's human. That's real. Complexity isn't a flaw to fix—it's depth to understand.</p>
+                    <p>You're allowed to be both sweet and guarded. Both kind and self-protective. Both beautiful and messy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dreams Section -->
+    <section id="dreams" class="dreams-section">
+        <h2 class="section-title">Dreams</h2>
+        <p class="section-subtitle">why you matter</p>
+        
+        <div class="dream-item">
+            <div class="dream-content">
+                <div class="dream-number">01</div>
+                <div class="dream-text">You make people feel less alone</div>
+                <p class="dream-support">In a world that can feel isolating, your presence reminds others they're not the only ones struggling, hoping, trying.</p>
+            </div>
+        </div>
+
+        <div class="dream-item">
+            <div class="dream-content">
+                <div class="dream-number">02</div>
+                <div class="dream-text">Your complexity is your depth</div>
+                <p class="dream-support">The contradictions in you aren't confusion—they're layers. They're the reason you understand things others miss.</p>
+            </div>
+        </div>
+
+        <div class="dream-item">
+            <div class="dream-content">
+                <div class="dream-number">03</div>
+                <div class="dream-text">The world is softer because you're in it</div>
+                <p class="dream-support">Every small kindness ripples. Every moment of understanding changes someone's day. You leave things gentler than you found them.</p>
+            </div>
+        </div>
+
+        <div class="dream-item">
+            <div class="dream-content">
+                <div class="dream-number">04</div>
+                <div class="dream-text">You're someone's favorite person</div>
+                <p class="dream-support">Somewhere, someone thinks of you when they need comfort. You're the name that comes to mind when they need to smile.</p>
+            </div>
+        </div>
+
+        <div class="dream-item">
+            <div class="dream-content">
+                <div class="dream-number">05</div>
+                <div class="dream-text">Your story isn't finished</div>
+                <p class="dream-support">Everything you're becoming, everything you haven't discovered about yourself yet—it's all still ahead of you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Late Night Thoughts Section -->
+    <section id="thoughts">
+        <h2 class="section-title">Late Night Thoughts</h2>
+        <p class="section-subtitle">3am observations</p>
+        <div class="thoughts-grid">
+            <div class="thought-note">
+                <div class="thought-time">3:47am</div>
+                you deserve soft things
+            </div>
+            <div class="thought-note">
+                <div class="thought-time">2:14am</div>
+                the way you say certain words stays with people
+            </div>
+            <div class="thought-note wide">
+                <div class="thought-time">4:23am</div>
+                your laugh in crowded rooms—the way it cuts through noise and makes everything feel lighter
+            </div>
+            <div class="thought-note">
+                <div class="thought-time">1:56am</div>
+                how you remember small details about people's lives
+            </div>
+            <div class="thought-note">
+                <div class="thought-time">5:11am</div>
+                you're allowed to take up space
+            </div>
+            <div class="thought-note">
+                <div class="thought-time">3:33am</div>
+                being difficult doesn't make you unlovable
+            </div>
+        </div>
+    </section>
+
+    <!-- Morning Light Section -->
+    <section class="morning-section">
+        <div class="morning-content">
+            <div class="morning-message">
+                <strong>You matter.</strong>
+                Not because you're perfect.<br>
+                Because you're you.<br>
+                And that's more than enough.
+            </div>
+            <div class="morning-signature">— a gentle reminder</div>
+        </div>
+    </section>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.page-loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Intersection Observer for section animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for anchor links (if any added)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add parallax effect to particles on mouse move (desktop only)
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const particles = document.querySelectorAll('.particle');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                particles.forEach((particle, index) => {
+                    const speed = (index + 1) * 0.5;
+                    const xOffset = (x - 0.5) * speed * 20;
+                    const yOffset = (y - 0.5) * speed * 20;
+                    particle.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+                });
+            });
+        }
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiPattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join(',') === konamiPattern.join(',')) {
+                const message = document.createElement('div');
+                message.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, var(--purple-twilight), var(--purple-deep));
+                    color: white;
+                    padding: 2rem 3rem;
+                    border-radius: 16px;
+                    font-family: 'Playfair Display', serif;
+                    font-size: 1.5rem;
+                    z-index: 10000;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                    animation: breathe 2s ease-in-out infinite;
+                `;
+                message.textContent = '✨ You found the secret. You\'re wonderful. ✨';
+                document.body.appendChild(message);
+                
+                setTimeout(() => {
+                    message.style.transition = 'opacity 0.5s ease';
+                    message.style.opacity = '0';
+                    setTimeout(() => message.remove(), 500);
+                }, 3000);
+                
+                konamiCode = [];
+            }
+        });
+    </script>
+</body>
+</html>
